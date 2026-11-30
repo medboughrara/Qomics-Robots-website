@@ -78,9 +78,54 @@ task used for reinforcement-learning training. Auto mode only moves the simulati
 | `+` / `-` | faster / slower |
 
 <p align="center">
-  <img width="440" alt="Lab-Volt 5150 next to the conveyor" src="docs/images/labvolt-conveyor.jpg" />
+  <img width="440" alt="Lab-Volt 5150 next to the conveyor, belt running" src="docs/images/labvolt-conveyor.jpg" />
   <img width="440" alt="Chat commands on the sorting cell" src="docs/images/labvolt-sorting-chat.jpg" />
 </p>
+
+---
+
+## 🧪 Simulation: Lab-Volt 5150 and conveyor in NVIDIA Isaac Sim
+
+<p align="center">
+  <img width="900" alt="Lab-Volt 5150 sorting parts from the conveyor in Isaac Sim" src="docs/images/isaac-labvolt-conveyor.jpg" />
+</p>
+
+The same cell runs with full physics in **NVIDIA Isaac Sim 4.5 / Isaac Lab 2.1**: the Lab-Volt 5150 URDF (coloured
+meshes for display, per-part collision meshes from SolidWorks), the belt conveyor, an RGB sensor on a bracket over
+the belt and three coloured boxes. Parts arrive on the moving belt, the sensor reads each one, and the arm picks
+it on the move and drops it into the box of its colour (above: a blue part released into the blue box).
+
+- **Scripted check** (analytic IK): 84 parts spawned in 16 × 30 s, 67 sorted into the right box, 0 wrong box, 1 lost
+  (the other 16 were still on the belt when the episode ended).
+- **Reinforcement learning**: the same scene is a PPO task (rsl-rl, 512 parallel environments, ~5,000 steps/s on an
+  RTX 3050 6 GB) — a simpler pick-and-place task and the colour-sorting task.
+- The browser sorting cell (above) is a lightweight kinematic port of this simulation, with the same layout,
+  part spacing, sensor, boxes and scripted controller.
+
+---
+
+## 🔌 Communicating with the real Lab-Volt 5150
+
+From the Lab-Volt datasheet *Automation and Robotics — Robot System, Series 5150* (Lab-Volt / Festo Didactic):
+
+| Item | Datasheet |
+|---|---|
+| Controller | on-board microprocessor in the robot |
+| Link to a computer | **USB communication port** — "the Robot is also equipped with a USB port that can be used to connect the Robot System to a computer" |
+| Control software | **RoboCIM 5150** (Model 5173): simulates and controls the robot and external devices such as belt conveyors; icon and text programming modes |
+| Teach pendant | separate **Teach Pendant communication port** (Teach Pendant Model 5106, 4-line × 20-character LCD); its programs are uploaded to / downloaded from a computer over USB with the 5100/5150 File Server Application |
+| Programming interface | **Robotics System Software Development Kit** (Model 5174): a DLL used "as an abstraction layer between the end-user application and the low-level communication protocol from and to the USB Controller", with a user guide for each function |
+| I/O to other equipment | 4 TTL inputs (e.g. microswitches), 4 TTL outputs (0–5 V dc, 0.02 A max) "to communicate with other robot units or control external accessories such as a belt conveyor", 4 × 12 V dc device outputs (0.6 A max), 1 connector for an external stepper motor |
+| Belt Conveyor (Model 5118) | DC stepper motor driven by its own interface, with 3 TTL inputs (motor operation, engage / disengage motors, direction) wired to the robot's TTL outputs |
+| Models | 5150-1: controlled from a host computer with RoboCIM 5150 · 5150-2: same plus the Teach Pendant |
+
+Other specifications from the same datasheet: 5 axes plus a two-finger gripper, DC stepper motors (200 steps / rev),
+gears and timing belts, reach 432 mm, load capacity 0.44 kg, repeatability 3.2 mm, maximum speed 152 mm/s,
+working envelope 338° / 181° / 198° / 185° / 360° (base / shoulder / elbow / pitch / roll), 13.8 V dc power input.
+
+The low-level USB protocol itself is not published in the datasheet: an application talks to the robot through
+RoboCIM or the Model 5174 SDK DLL. The website therefore drives the Lab-Volt in simulation only; commanding the
+real arm from the website needs a bridge to that SDK (and the joint → motor mapping of its belt drive).
 
 ---
 
@@ -196,8 +241,8 @@ For the 3D printed parts, electronics and assembly instructions see the **[Hardw
 [`hardware/labvolt5150/`](hardware/labvolt5150) contains a reconstructed model of the Lab-Volt 5150 (5 axes +
 gripper, reach 432 mm): 38 STEP / STL parts, full assemblies, a SolidWorks simulation-ready assembly (1 DOF per
 joint, fully constrained) with a multi-stage GT2 belt drive whose 11 belts keep a constant length at every pose,
-and the URDF. Lab-Volt publishes no CAD: dimensions other than the datasheet values are estimates. The real
-5150 is driven by its Lab-Volt controller, which needs its own bridge before the website can command it.
+and the URDF. Lab-Volt publishes no CAD: dimensions other than the datasheet values are estimates. For how the
+real 5150 communicates, see [Communicating with the real Lab-Volt 5150](#-communicating-with-the-real-lab-volt-5150).
 
 ---
 
