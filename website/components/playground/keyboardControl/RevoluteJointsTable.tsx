@@ -5,7 +5,7 @@ import {
   UpdateJointDegrees,
   UpdateJointsDegrees,
 } from "../../../hooks/useRobotControl";
-import { radiansToDegrees } from "../../../lib/utils";
+import { isTypingInField, radiansToDegrees } from "../../../lib/utils";
 import { RobotConfig } from "@/config/robotConfig";
 
 type RevoluteJointsTableProps = {
@@ -62,6 +62,7 @@ export function RevoluteJointsTable({
   // Effect for keyboard listeners
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (isTypingInField(event)) return; // typing in the chat box must not move the robot
       // Check if the pressed key is actually used for control to potentially prevent default
       // Note: Using the ref here ensures we check against the *latest* map
       const isControlKey = Object.values(keyboardControlMapRef.current || {})
@@ -160,21 +161,29 @@ export function RevoluteJointsTable({
             ? dependentJoint.degrees
             : 0;
 
+        // all joint angles (degrees) by servo id, so formulas can use more than two joints
+        // (e.g. straight-line moves that coordinate shoulder, elbow and wrist)
+        const joints: Record<number, number> = Object.fromEntries(
+          currentJoints.map((j) => [j.servoId, typeof j.degrees === "number" ? j.degrees : 0])
+        );
+
         // 步进大小总是 KEY_UPDATE_STEP_DEGREES
-        // sign 决定方向，正向为 +1，反向为 -1
+        // sign 决定方向，正向为 +1，反向为 -1. primaryFormula may also scale the step: its value is clamped
+        // to [-1, 1] (formulas returning ±1 behave exactly as before)
         let sign = 1;
         if (cm.primaryFormula) {
           try {
             // eslint-disable-next-line no-new-func
-            sign =
-              Math.sign(
-                Function(
-                  "primary",
-                  "dependent",
-                  "delta",
-                  `return ${cm.primaryFormula}`
-                )(primary, dependent, KEY_UPDATE_STEP_DEGREES)
-              ) || 1;
+            const value = Number(
+              Function(
+                "primary",
+                "dependent",
+                "delta",
+                "joints",
+                `return ${cm.primaryFormula}`
+              )(primary, dependent, KEY_UPDATE_STEP_DEGREES, joints)
+            );
+            sign = Number.isFinite(value) ? Math.max(-1, Math.min(1, value)) : 1;
           } catch (e) {
             sign = 1;
           }
@@ -220,8 +229,9 @@ export function RevoluteJointsTable({
               "primary",
               "dependent",
               "deltaPrimary",
+              "joints",
               `return ${dep.formula}`
-            )(primary, dependent, deltaPrimary);
+            )(primary, dependent, deltaPrimary, joints);
           } catch (e) {
             deltaDependent = 0;
           }

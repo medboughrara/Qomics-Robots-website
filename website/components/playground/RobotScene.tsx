@@ -9,6 +9,7 @@ import { GroundPlane } from "./GroundPlane";
 import { robotConfigMap } from "@/config/robotConfig";
 import { JointState } from "@/hooks/useRobotControl";
 import { degreesToRadians } from "@/lib/utils";
+import type { SortingCell } from "@/lib/sortingCell";
 
 export type JointDetails = {
   name: string;
@@ -26,6 +27,7 @@ type RobotSceneProps = {
   orbitTarget?: [number, number, number];
   setJointDetails: (details: JointDetails[]) => void;
   jointStates: JointState[];
+  cell?: SortingCell | null; // colour-sorting cell (labvolt-5150-sorting)
 };
 
 export function RobotScene({
@@ -34,6 +36,7 @@ export function RobotScene({
   orbitTarget,
   setJointDetails,
   jointStates,
+  cell,
 }: RobotSceneProps) {
   const { scene } = useThree();
   const robotRef = useRef<URDFRobot | null>(null);
@@ -46,6 +49,10 @@ export function RobotScene({
       urdfUrl,
       (robot) => {
         robotRef.current = robot;
+        const followerNames = new Set([
+          ...(robotConfigMap[robotName].followers ?? []).map((f) => f.joint),
+          ...(cell?.drivenJoints ?? []),
+        ]);
 
         const details: JointDetails[] = robot.joints
           ? Object.values(robot.joints)
@@ -55,8 +62,9 @@ export function RobotScene({
                 ): joint is URDFJoint & {
                   jointType: "revolute" | "continuous";
                 } =>
-                  joint.jointType === "revolute" ||
-                  joint.jointType === "continuous"
+                  (joint.jointType === "revolute" ||
+                    joint.jointType === "continuous") &&
+                  !followerNames.has(joint.name)
               )
               .map((joint) => ({
                 name: joint.name,
@@ -82,17 +90,18 @@ export function RobotScene({
         const scale = 15;
         robot.scale.set(scale, scale, scale);
         scene.add(robot);
+        cell?.attach(robot);
       },
       undefined,
       (error) => console.error("Error loading URDF:", error)
     );
-  }, [robotName, urdfUrl, setJointDetails]);
+  }, [robotName, urdfUrl, setJointDetails, cell]);
 
   useFrame((state, delta) => {
     if (robotRef.current && robotRef.current.joints) {
       jointStates.forEach((state) => {
         const jointObj = robotRef.current!.joints[state.name];
-        if (jointObj) {
+        if (jointObj && !cell?.ownsJoint(state.name)) {
           if (
             state.degrees !== undefined &&
             typeof state.degrees === "number" &&
@@ -108,6 +117,24 @@ export function RobotScene({
             jointObj.setJointValue(currentAngle + (state.speed * delta) / 500);
           }
         }
+      });
+
+      // sorting cell: belt, parts, sensor, grasping and (auto mode) the arm
+      cell?.update(delta);
+
+      // Followers (e.g. belt + packages) track their driver joint
+      const joints = robotRef.current.joints;
+      robotConfigMap[robotName].followers?.forEach((f) => {
+        const follower = joints[f.joint];
+        const driver = joints[f.driver];
+        if (!follower || !driver) return;
+        let value = (Number(driver.angle) || 0) * f.ratio + (f.offset ?? 0);
+        if (f.wrap) {
+          const [lo, hi] = f.wrap;
+          const span = hi - lo;
+          value = lo + ((((value - lo) % span) + span) % span);
+        }
+        follower.setJointValue(value);
       });
     }
   });

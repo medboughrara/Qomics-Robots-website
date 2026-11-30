@@ -13,6 +13,7 @@ import {
 } from "../../../lib/chatSettings";
 import useMeasure from "react-use-measure";
 import { panelStyle } from "@/components/playground/panelStyle";
+import { robotConfigMap } from "@/config/robotConfig";
 const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 const NVIDIA_MODEL = "nvidia/nemotron-voicechat";
 
@@ -194,20 +195,34 @@ export function ChatControl({
     const duration = extractDurationMs(normalized);
     const actions: MovementAction[] = [];
     const seenKeys = new Set<string>();
+    // the robot's own keys for these commands (defaults: the SO-ARM100 layout)
+    const k = {
+      left: "q", right: "1", up: "8", down: "i", forward: "o", backward: "u", open: "6", close: "y",
+      ...(robotName ? robotConfigMap[robotName]?.chatKeys : undefined),
+    };
 
-    const mappings: {
-      patterns: RegExp[];
-      key: string;
-      description: string;
-    }[] = [
-      { patterns: [/\b(rotate|turn|move)\s+left\b/, /\bleft\b/], key: "q", description: "rotate left" },
-      { patterns: [/\b(rotate|turn|move)\s+right\b/, /\bright\b/], key: "1", description: "rotate right" },
-      { patterns: [/\b(look|move)\s+up\b/, /\bjaw\s+up\b/, /\bup\b/, /\barm\s+up\b/], key: "8", description: "move robot up" },
-      { patterns: [/\b(look|move)\s+down\b/, /\bjaw\s+down\b/, /\bdown\b/, /\barm\s+down\b/], key: "i", description: "move robot down" },
-      { patterns: [/\bforward\b/], key: "o", description: "move robot forward" },
-      { patterns: [/\bbackward\b/, /\bback\b/], key: "u", description: "move robot backward" },
-      { patterns: [/\bopen\b/, /\bopen\s+(jaw|gripper|creeper|group|robot|arm)\b/], key: "6", description: "open robot" },
-      { patterns: [/\bclose\b/, /\bclose\s+(jaw|gripper|creeper|group|robot|arm)\b/], key: "y", description: "close robot" },
+    type Mapping = { patterns: RegExp[]; key: string; description: string; tap?: boolean };
+    // conveyor commands (keys: c run, x stop, +/- speed, hold arrows to jog); when the sentence is about the
+    // conveyor/belt only these apply, so "move the belt left" does not turn the arm
+    const beltMappings: Mapping[] = [
+      { patterns: [/\b(start|run|go|on|continuous(ly)?|resume)\b/], key: "c", description: "run the conveyor continuously", tap: true },
+      { patterns: [/\b(stop|halt|off|pause|freeze)\b/], key: "x", description: "stop the conveyor", tap: true },
+      { patterns: [/\b(faster|speed\s+up|quicker)\b/], key: "+", description: "speed the conveyor up", tap: true },
+      { patterns: [/\b(slower|slow\s+down)\b/], key: "-", description: "slow the conveyor down", tap: true },
+      { patterns: [/\b(forward|right|ahead|downstream)\b/], key: "ArrowRight", description: "jog the conveyor forward" },
+      { patterns: [/\b(backward|back|left|reverse|upstream)\b/], key: "ArrowLeft", description: "jog the conveyor backward" },
+    ];
+    const aboutBelt = /\b(conveyor|belt)\b/.test(normalized);
+
+    const mappings: Mapping[] = aboutBelt ? beltMappings : [
+      { patterns: [/\b(rotate|turn|move)\s+left\b/, /\bleft\b/], key: k.left, description: "rotate left" },
+      { patterns: [/\b(rotate|turn|move)\s+right\b/, /\bright\b/], key: k.right, description: "rotate right" },
+      { patterns: [/\b(look|move)\s+up\b/, /\bjaw\s+up\b/, /\bup\b/, /\barm\s+up\b/], key: k.up, description: "move robot up" },
+      { patterns: [/\b(look|move)\s+down\b/, /\bjaw\s+down\b/, /\bdown\b/, /\barm\s+down\b/], key: k.down, description: "move robot down" },
+      { patterns: [/\bforward\b/], key: k.forward, description: "move robot forward" },
+      { patterns: [/\bbackward\b/, /\bback\b/], key: k.backward, description: "move robot backward" },
+      { patterns: [/\bopen\b/, /\bopen\s+(jaw|gripper|creeper|group|robot|arm)\b/], key: k.open, description: "open robot" },
+      { patterns: [/\bclose\b/, /\bclose\s+(jaw|gripper|creeper|group|robot|arm)\b/], key: k.close, description: "close robot" },
     ];
 
     mappings.forEach((mapping) => {
@@ -218,12 +233,16 @@ export function ChatControl({
         seenKeys.add(mapping.key);
         actions.push({
           key: mapping.key,
-          duration,
+          duration: mapping.tap ? 100 : duration,
           description: mapping.description,
         });
       }
     });
 
+    // a stop/jog command overrides "run" in the same sentence (e.g. "stop the conveyor and move it back")
+    if (aboutBelt && seenKeys.has("c") && (seenKeys.has("x") || seenKeys.has("ArrowLeft") || seenKeys.has("ArrowRight"))) {
+      return actions.filter((a) => a.key !== "c");
+    }
     return actions;
   };
 

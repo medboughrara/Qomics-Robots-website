@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
+import { SortingCell } from "@/lib/sortingCell";
+import SortingCellPanel from "./sortingCell/SortingCellPanel";
+import GlassButton from "./controlButtons/GlassButton";
+import { RiRobot2Line } from "@remixicon/react";
+import { isTypingInField } from "@/lib/utils";
 import { robotConfigMap } from "@/config/robotConfig";
 import * as THREE from "three";
 import { Html, useProgress } from "@react-three/drei";
@@ -60,6 +65,9 @@ export default function RobotLoader({ robotName }: RobotLoaderProps) {
     return getPanelStateFromLocalStorage("recordControl", robotName) ?? false;
   });
   const config = robotConfigMap[robotName];
+  // colour-sorting cell (parts stream, RGB sensor, boxes, manual / scripted control), for configs that have one
+  const [cell] = useState(() => (config?.sortingCell ? new SortingCell() : null));
+  const [showCellPanel, setShowCellPanel] = useState(true);
 
   // Get leader robot servo IDs (exclude continuous joint types)
   const leaderServoIds = jointDetails
@@ -104,6 +112,72 @@ export default function RobotLoader({ robotName }: RobotLoaderProps) {
   useEffect(() => {
     updateJointDetails(jointDetails);
   }, [jointDetails, updateJointDetails]);
+
+  // when the sorting cell's auto mode stops, the manual controls continue from where the arm is
+  const updateJointsDegreesRef = useRef(updateJointsDegrees);
+  updateJointsDegreesRef.current = updateJointsDegrees;
+  useEffect(() => {
+    if (!cell) return;
+    cell.onAutoStop = (angles) => {
+      const ids = config.jointNameIdMap ?? {};
+      updateJointsDegreesRef.current(
+        Object.entries(angles)
+          .filter(([name]) => ids[name] !== undefined)
+          .map(([name, rad]) => ({ servoId: ids[name], value: (rad * 180) / Math.PI }))
+      );
+    };
+  }, [cell, config]);
+
+  // a manual command (keyboard, chat, buttons) while the cell runs its script takes over: switch to Manual, then
+  // replay the key once the arm pose has been handed back to the UI state (else it would move from a stale pose)
+  useEffect(() => {
+    if (!cell) return;
+    const controlKeys = new Set([
+      ...Object.values(config.keyboardControlMap ?? {}).flat(),
+      ...(config.compoundMovements ?? []).flatMap((cm) => cm.keys),
+    ]);
+    const released = new Set<string>();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTypingInField(e) || cell.mode !== "auto" || !controlKeys.has(e.key)) return;
+      e.stopImmediatePropagation();
+      cell.setMode("manual");
+      released.delete(e.key);
+      setTimeout(() => {
+        if (!released.has(e.key)) window.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, bubbles: true }));
+      }, 50);
+    };
+    const onKeyUp = (e: KeyboardEvent) => released.add(e.key);
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    window.addEventListener("keyup", onKeyUp, { capture: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+      window.removeEventListener("keyup", onKeyUp, { capture: true });
+    };
+  }, [cell, config]);
+
+  // sorting cell belt: same keys as the conveyor pages (c run, x stop, +/- speed, hold arrows to jog);
+  // the chat / voice commands press these keys too
+  useEffect(() => {
+    if (!cell) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTypingInField(e)) return;
+      if (e.key === "c") cell.beltRun();
+      else if (e.key === "x") cell.beltStop();
+      else if (e.key === "+" || e.key === "=") cell.beltFaster(0.005);
+      else if (e.key === "-" || e.key === "_") cell.beltFaster(-0.005);
+      else if (e.key === "ArrowRight") cell.beltJog(1);
+      else if (e.key === "ArrowLeft") cell.beltJog(-1);
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if ((e.key === "ArrowRight" && cell.jog === 1) || (e.key === "ArrowLeft" && cell.jog === -1)) cell.beltJog(0);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+    };
+  }, [cell]);
 
   // Functions to handle panel state changes and localStorage updates
   const toggleControlPanel = () => {
@@ -177,6 +251,7 @@ export default function RobotLoader({ robotName }: RobotLoaderProps) {
             orbitTarget={orbitTarget}
             setJointDetails={setJointDetails}
             jointStates={jointStates}
+            cell={cell}
           />
         </Suspense>
       </Canvas>
@@ -246,9 +321,21 @@ export default function RobotLoader({ robotName }: RobotLoaderProps) {
         }}
       />
 
+      {cell && (
+        <SortingCellPanel cell={cell} show={showCellPanel} onHide={() => setShowCellPanel(false)} />
+      )}
+
       <div className="absolute bottom-5 left-0 right-0">
         <div className="flex justify-center items-center">
           <div className="flex gap-2 max-w-md">
+            {cell && (
+              <GlassButton
+                onClick={() => setShowCellPanel((v) => !v)}
+                icon={<RiRobot2Line size={24} />}
+                tooltip="Sorting cell"
+                pressed={showCellPanel}
+              />
+            )}
             <LeaderControlButton
               showControlPanel={showLeaderControl}
               onToggleControlPanel={toggleLeaderControl}
