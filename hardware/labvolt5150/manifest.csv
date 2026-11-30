@@ -1,0 +1,39 @@
+file,part,qty,material,process,bbox_x_mm,bbox_y_mm,bbox_z_mm,volume_mm3,watertight
+01_base_plate,base_plate,1,Steel plate (painted),Laser/waterjet + drill,200.0,200.0,12.1,473704,True
+02_base_pedestal,base_pedestal,1,Aluminium 6061,Turned + milled,120.1,120.1,45.1,310258,True
+03_turntable_waist,turntable_waist,1,Aluminium 6061,Turned + milled,100.1,100.1,12.1,78420,True
+04_shoulder_side_plate,shoulder_side_plate,2,Aluminium 5052 6mm,Laser + drill,100.0,6.0,142.0,71785,True
+05_shoulder_cross_brace,shoulder_cross_brace,2,Aluminium 6061,Milled,100.0,20.0,12.0,23829,True
+06_upper_arm_plate,upper_arm_plate,2,Aluminium 5052 5mm,Laser + drill,40.0,5.0,192.0,32436,True
+07_arm_spacer,arm_spacer_tube,2,Aluminium 6061,Turned,10.0,10.0,80.0,5557,True
+08_forearm_plate,forearm_plate,2,Aluminium 5052 5mm,Laser + drill,32.0,5.0,184.0,24540,True
+09_wrist_pitch_housing,wrist_pitch_housing,1,Aluminium 6061,CNC milled,44.0,36.0,56.0,70377,True
+10_wrist_roll_flange,wrist_roll_flange,1,Aluminium 6061,Turned,48.0,48.0,21.0,11209,True
+11_gripper_body,gripper_body,1,Aluminium 6061 / ABS,Milled / printed,50.0,60.0,40.0,64526,True
+12_gripper_finger,gripper_finger,2,Aluminium 6061,Milled,8.0,9.0,59.0,2781,True
+13_gripper_cable_pulley,gripper_cable_pulley,1,Aluminium,Turned,28.0,28.0,10.0,4979,True
+14_stepper_nema17,stepper_nema17,5,Purchased - 1.8 deg stepper,COTS (shoulder x5),42.3,42.3,80.0,72358,True
+15_stepper_nema23,stepper_nema23,1,Purchased - 1.8 deg stepper,COTS (base/waist),56.4,56.4,80.0,178875,True
+16_spur_gear_small,"spur_gear_small (involute m1 z20, touching flanks)",1,Brass/Steel,Hobbed (COTS m1),22.0,22.0,14.0,2855,True
+17_spur_gear_large,"spur_gear_large (involute m1 z60, touching flanks)",1,Brass/Steel,Hobbed (COTS m1),62.0,62.0,14.0,23006,True
+18_timing_pulley_small,timing_pulley_small_gt2,6,Aluminium,COTS GT2,14.4,14.4,14.0,1232,True
+19_timing_pulley_large,timing_pulley_large_gt2,6,Aluminium,COTS GT2,27.1,27.1,14.0,5313,True
+20_timing_belt,timing_belt_loop,6,Neoprene + glass fibre,COTS - length per joint,177.5,27.5,6.0,2754,True
+21_tension_idler_bracket,tension_idler_bracket,6,Aluminium 3mm,Laser + bend,30.0,16.0,16.0,2395,True
+22_idler_pulley,idler_pulley,6,Delrin / Aluminium,Turned,20.0,20.0,8.0,1778,True
+23_joint_shaft,joint_shaft_d8,6,Stainless 303 (ground),Turned,8.0,8.0,128.0,6434,True
+24_oilite_bushing,oilite_bushing,14,Sintered bronze (oil-impregnated),COTS,12.0,12.0,10.0,628,True
+25_ball_bearing,ball_bearing_608,8,Chrome steel,COTS,22.0,22.0,7.0,2309,True
+26_shaft_collar,shaft_collar_d8,12,Steel black oxide,COTS,16.0,16.0,7.0,1027,True
+27_screw_m3x8,screw_M3x8_socket,80,Steel A2,COTS ISO 4762,5.5,5.5,11.0,122,True
+28_screw_m4x10,screw_M4x10_socket,24,Steel A2,COTS ISO 4762,7.0,7.0,14.0,268,True
+29_nut_m3,nut_M3,40,Steel A2,COTS ISO 4032,6.4,5.5,2.4,46,True
+30_location_pin,location_push_lock_pin,4,Steel (zinc plated) - push-lock,COTS,12.0,12.0,35.0,2626,True
+31_gt2_belt_E,gt2_belt_E (centre distance 131.7 mm),1,Neoprene + glass fibre,"COTS GT2 6 mm, closed loop",152.8,27.5,6.0,2736,True
+32_gt2_belt_P,gt2_belt_P (centre distance 281.7 mm),1,Neoprene + glass fibre,"COTS GT2 6 mm, closed loop",302.9,27.5,6.0,5255,True
+33_gt2_belt_R,gt2_belt_R (centre distance 281.7 mm),1,Neoprene + glass fibre,"COTS GT2 6 mm, closed loop",302.9,27.5,6.0,5255,True
+34_gt2_belt_G,gt2_belt_G (centre distance 281.7 mm),1,Neoprene + glass fibre,"COTS GT2 6 mm, closed loop",302.9,27.5,6.0,5255,True
+35_timing_pulley_40t_hubless,"timing_pulley_40t_hubless (idle, bore 8)",3,Aluminium,COTS GT2 6 mm,27.1,27.1,8.0,3628,True
+36_joint_adapter_ring_t4,joint_adapter_ring_t4 (OD22/ID8),4,Steel / bronze,"Turned; pressed in plate bore, clamps shaft",22.0,22.0,4.0,1319,True
+37_joint_adapter_ring_t5,joint_adapter_ring_t5 (OD22/ID8),2,Steel / bronze,"Turned; pressed in plate bore, clamps shaft",22.0,22.0,5.0,1649,True
+38_pulley_spacer_t3,"pulley_spacer_t3 (OD27/ID22.4, clears the bearing)",2,Aluminium,Turned,27.0,27.0,3.0,535,True
