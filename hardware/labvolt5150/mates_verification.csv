@@ -1,0 +1,95 @@
+﻿ID,GROUP,MATE TYPE (EN / FR),COMPONENT A,ENTITY A,COMPONENT B,ENTITY B,VALUE,MEASURED_RESIDUAL_mm,STATUS,NOTE
+M01,BASE,CONCENTRIC / Concentrique,base_link__02_base_pedestal__1,outer cylinder axis (Z),base_link__01_base_plate__0,plate centre (Z),axis Z,0.0000,OK,
+M02,BASE,COINCIDENT / Coincidence,base_link__02_base_pedestal__1,bottom face (Z),base_link__01_base_plate__0,top face (Z),plane y/z = 12.00,0.0000,OK,
+M03,WAIST J1,CONCENTRIC / Concentrique,waist__03_turntable_waist__7,disc axis (Z),base_link__02_base_pedestal__1,pedestal axis (Z),axis Z,0.0000,OK,JOINT: leave free to rotate; add angle limit +/-169 deg
+M04,WAIST J1,COINCIDENT / Coincidence,waist__03_turntable_waist__7,bottom face (Z),base_link__02_base_pedestal__1,top face (Z),plane y/z = 57.00,0.0000,OK,
+M05,SHOULDER HOUSING,COINCIDENT / Coincidence,waist__04_shoulder_side_plate__8,bottom face (Z),waist__03_turntable_waist__7,top face (Z),plane y/z = 69.00,0.0000,OK,
+M06,SHOULDER HOUSING,COINCIDENT / Coincidence,waist__04_shoulder_side_plate__9,bottom face (Z),waist__03_turntable_waist__7,top face (Z),plane y/z = 69.00,0.0000,OK,
+M07,SHOULDER HOUSING,COINCIDENT / Coincidence,waist__05_shoulder_cross_brace__10,end face,waist__04_shoulder_side_plate__8,inner face (Y),plane y/z = 50.00,0.0000,OK,
+M08,SHOULDER HOUSING,COINCIDENT / Coincidence,waist__05_shoulder_cross_brace__10,end face,waist__04_shoulder_side_plate__9,inner face (Y),plane y/z = -50.00,0.0000,OK,
+M09,MOTOR E,CONCENTRIC / Concentrique,waist__14_stepper_nema17__12,pilot boss,waist__04_shoulder_side_plate__8,plate hole,axis along Y,0.0000,OK,
+M10,MOTOR E,COINCIDENT / Coincidence,waist__14_stepper_nema17__12,mounting face (Y),waist__04_shoulder_side_plate__8,outer face (Y),plane y/z = 56.00,0.0000,OK,
+M11,MOTOR P,CONCENTRIC / Concentrique,waist__14_stepper_nema17__13,pilot boss,waist__04_shoulder_side_plate__8,plate hole,axis along Y,0.0000,OK,
+M12,MOTOR P,COINCIDENT / Coincidence,waist__14_stepper_nema17__13,mounting face (Y),waist__04_shoulder_side_plate__8,outer face (Y),plane y/z = 56.00,0.0000,OK,
+M13,MOTOR S,CONCENTRIC / Concentrique,waist__14_stepper_nema17__14,pilot boss,waist__04_shoulder_side_plate__8,plate hole,axis along Y,0.0000,OK,
+M14,MOTOR S,COINCIDENT / Coincidence,waist__14_stepper_nema17__14,mounting face (Y),waist__04_shoulder_side_plate__8,outer face (Y),plane y/z = 56.00,0.0000,OK,
+M15,MOTOR R,CONCENTRIC / Concentrique,waist__14_stepper_nema17__15,pilot boss,waist__04_shoulder_side_plate__9,plate hole,axis along Y,0.0000,OK,
+M16,MOTOR R,COINCIDENT / Coincidence,waist__14_stepper_nema17__15,mounting face (Y),waist__04_shoulder_side_plate__9,outer face (Y),plane y/z = -56.00,0.0000,OK,
+M17,MOTOR G,CONCENTRIC / Concentrique,waist__14_stepper_nema17__16,pilot boss,waist__04_shoulder_side_plate__9,plate hole,axis along Y,0.0000,OK,
+M18,MOTOR G,COINCIDENT / Coincidence,waist__14_stepper_nema17__16,mounting face (Y),waist__04_shoulder_side_plate__9,outer face (Y),plane y/z = -56.00,0.0000,OK,
+M19,SHOULDER J2,CONCENTRIC / Concentrique,upper_arm__23_joint_shaft__21,shaft Ø8,DRIVE__shoulder_bearing_+,bearing bore,axis along Y,0.0000,OK,
+M20,SHOULDER J2,CONCENTRIC / Concentrique,DRIVE__shoulder_bearing_+,bearing OD Ø22,waist__04_shoulder_side_plate__8,side-plate bore Ø22,axis along Y,0.0000,OK,
+M21,SHOULDER J2,COINCIDENT / Coincidence,DRIVE__shoulder_bearing_+,outer face (Y),waist__04_shoulder_side_plate__8,outer face (Y),plane y/z = 56.00,0.0000,OK,
+M22,SHOULDER J2,CONCENTRIC / Concentrique,upper_arm__23_joint_shaft__21,shaft Ø8,DRIVE__shoulder_collar_+,collar bore,axis along Y,0.0000,OK,
+M23,SHOULDER J2,COINCIDENT / Coincidence,DRIVE__shoulder_collar_+,inner face (Y),DRIVE__shoulder_bearing_+,outer face (Y),plane y/z = 56.00,0.0000,OK,
+M24,SHOULDER J2,CONCENTRIC / Concentrique,upper_arm__23_joint_shaft__21,shaft Ø8,DRIVE__shoulder_bearing_-,bearing bore,axis along Y,0.0000,OK,
+M25,SHOULDER J2,CONCENTRIC / Concentrique,DRIVE__shoulder_bearing_-,bearing OD Ø22,waist__04_shoulder_side_plate__9,side-plate bore Ø22,axis along Y,0.0000,OK,
+M26,SHOULDER J2,COINCIDENT / Coincidence,DRIVE__shoulder_bearing_-,outer face (Y),waist__04_shoulder_side_plate__9,outer face (Y),plane y/z = -56.00,0.0000,OK,
+M27,SHOULDER J2,CONCENTRIC / Concentrique,upper_arm__23_joint_shaft__21,shaft Ø8,DRIVE__shoulder_collar_-,collar bore,axis along Y,0.0000,OK,
+M28,SHOULDER J2,COINCIDENT / Coincidence,DRIVE__shoulder_collar_-,inner face (Y),DRIVE__shoulder_bearing_-,outer face (Y),plane y/z = -56.00,0.0000,OK,
+M29,SHOULDER GEAR,CONCENTRIC / Concentrique,DRIVE__S_gear_60T,60T gear bore Ø8,upper_arm__23_joint_shaft__21,shoulder shaft,axis along Y,0.0000,OK,
+M30,SHOULDER GEAR,COINCIDENT / Coincidence,DRIVE__S_gear_60T,teeth face (Y),upper_arm__06_upper_arm_plate__17,arm plate inner face (Y),plane y/z = 44.00,0.0000,OK,fix gear to arm plate with 3 x M3 (screws not modelled)
+M31,SHOULDER GEAR,CONCENTRIC / Concentrique,DRIVE__S_gear_20T,20T gear bore Ø5,waist__14_stepper_nema17__14,motor S shaft Ø5,axis along Y,0.0000,OK,
+M32,SHOULDER GEAR,DISTANCE / Distance (centre distance),DRIVE__S_gear_20T,axis,DRIVE__S_gear_60T,axis,40.00 mm = (20+60) x m / 2,0.0000,OK,gear MESH: in SolidWorks use a Gear mate ratio 3:1 or keep a distance mate; tooth phase 3.00 deg applied (true involute teeth)
+M33,SHOULDER GEAR,COINCIDENT / Coincidence,DRIVE__S_gear_20T,teeth face (Y),DRIVE__S_gear_60T,teeth face (Y),plane y/z = 44.00,0.0000,OK,both gears share the tooth plane y=44
+M34,BELT E,CONCENTRIC / Concentrique,DRIVE__E_pulley_20T_motor,20T pulley bore Ø5,waist__14_stepper_nema17__12,motor E shaft Ø5,axis along Y,0.0000,OK,
+M35,BELT P,CONCENTRIC / Concentrique,DRIVE__P_pulley_20T_motor,20T pulley bore Ø5,waist__14_stepper_nema17__13,motor P shaft Ø5,axis along Y,0.0000,OK,
+M36,BELT R,CONCENTRIC / Concentrique,DRIVE__R_pulley_20T_motor,20T pulley bore Ø5,waist__14_stepper_nema17__15,motor R shaft Ø5,axis along Y,0.0000,OK,
+M37,BELT G,CONCENTRIC / Concentrique,DRIVE__G_pulley_20T_motor,20T pulley bore Ø5,waist__14_stepper_nema17__16,motor G shaft Ø5,axis along Y,0.0000,OK,
+M38,BELT E,CONCENTRIC / Concentrique,DRIVE__E_pulley_40T_elbow_idle,40T pulley bore Ø8,forearm__23_joint_shaft__24,elbow shaft,axis along Y,0.0000,OK,
+M39,BELT P,CONCENTRIC / Concentrique,DRIVE__P_pulley_40T_wrist,40T pulley bore Ø8,wrist_pitch__23_joint_shaft__26,pitch shaft,axis along Y,0.0000,OK,
+M40,BELT R,CONCENTRIC / Concentrique,DRIVE__R_pulley_40T_wrist_idle,40T pulley bore Ø8,wrist_pitch__23_joint_shaft__26,pitch shaft,axis along Y,0.0000,OK,
+M41,BELT G,CONCENTRIC / Concentrique,DRIVE__G_pulley_40T_wrist_idle,40T pulley bore Ø8,wrist_pitch__23_joint_shaft__26,pitch shaft,axis along Y,0.0000,OK,
+M42,BELT P,COINCIDENT / Coincidence,DRIVE__P_pulley_40T_wrist,flange outer face (y),wrist_pitch__09_wrist_pitch_housing__25,housing +Y face,plane y = 18.00,0.0000,OK,flange touches the housing; fix with M3 screws
+M43,BELT R,COINCIDENT / Coincidence,DRIVE__R_pulley_40T_wrist_idle,flange outer face (y),wrist_pitch__09_wrist_pitch_housing__25,housing -Y face,plane y = -18.00,0.0000,OK,flange touches the housing
+M44,BELT E,DISTANCE / Distance,DRIVE__E_pulley_40T_elbow_idle,flange face,forearm__08_forearm_plate__22,forearm plate inner face,3.00 mm,0.0000,OK,3 mm spacer (not modelled) between pulley and forearm plate
+M45,BELT G,DISTANCE / Distance,DRIVE__G_pulley_40T_wrist_idle,flange face,forearm__08_forearm_plate__23,forearm plate inner face (-Y),3.00 mm,0.0000,OK,3 mm spacer (not modelled)
+M46,ELBOW J3,CONCENTRIC / Concentrique,forearm__23_joint_shaft__24,shaft Ø8,DRIVE__elbow_bearing_+,bearing bore,axis along Y,0.0000,OK,
+M47,ELBOW J3,CONCENTRIC / Concentrique,DRIVE__elbow_bearing_+,bearing OD Ø22,upper_arm__06_upper_arm_plate__17,parent-plate bore Ø22,axis along Y,0.0000,OK,
+M48,ELBOW J3,COINCIDENT / Coincidence,DRIVE__elbow_bearing_+,outer face (Y),upper_arm__06_upper_arm_plate__17,outer face (Y),plane y/z = 49.00,0.0000,OK,
+M49,ELBOW J3,CONCENTRIC / Concentrique,forearm__23_joint_shaft__24,shaft Ø8,DRIVE__elbow_collar_+,collar bore,axis along Y,0.0000,OK,
+M50,ELBOW J3,COINCIDENT / Coincidence,DRIVE__elbow_collar_+,inner face (Y),DRIVE__elbow_bearing_+,outer face (Y),plane y/z = 49.00,0.0000,OK,
+M51,ELBOW J3,CONCENTRIC / Concentrique,forearm__23_joint_shaft__24,shaft Ø8,DRIVE__elbow_bearing_-,bearing bore,axis along Y,0.0000,OK,
+M52,ELBOW J3,CONCENTRIC / Concentrique,DRIVE__elbow_bearing_-,bearing OD Ø22,upper_arm__06_upper_arm_plate__18,parent-plate bore Ø22,axis along Y,0.0000,OK,
+M53,ELBOW J3,COINCIDENT / Coincidence,DRIVE__elbow_bearing_-,outer face (Y),upper_arm__06_upper_arm_plate__18,outer face (Y),plane y/z = -49.00,0.0000,OK,
+M54,ELBOW J3,CONCENTRIC / Concentrique,forearm__23_joint_shaft__24,shaft Ø8,DRIVE__elbow_collar_-,collar bore,axis along Y,0.0000,OK,
+M55,ELBOW J3,COINCIDENT / Coincidence,DRIVE__elbow_collar_-,inner face (Y),DRIVE__elbow_bearing_-,outer face (Y),plane y/z = -49.00,0.0000,OK,
+M56,PITCH J4,CONCENTRIC / Concentrique,wrist_pitch__23_joint_shaft__26,shaft Ø8,DRIVE__pitch_bearing_+,bearing bore,axis along Y,0.0000,OK,
+M57,PITCH J4,CONCENTRIC / Concentrique,DRIVE__pitch_bearing_+,bearing OD Ø22,forearm__08_forearm_plate__22,parent-plate bore Ø22,axis along Y,0.0000,OK,
+M58,PITCH J4,COINCIDENT / Coincidence,DRIVE__pitch_bearing_+,outer face (Y),forearm__08_forearm_plate__22,outer face (Y),plane y/z = 43.00,0.0000,OK,
+M59,PITCH J4,CONCENTRIC / Concentrique,wrist_pitch__23_joint_shaft__26,shaft Ø8,DRIVE__pitch_collar_+,collar bore,axis along Y,0.0000,OK,
+M60,PITCH J4,COINCIDENT / Coincidence,DRIVE__pitch_collar_+,inner face (Y),DRIVE__pitch_bearing_+,outer face (Y),plane y/z = 43.00,0.0000,OK,
+M61,PITCH J4,CONCENTRIC / Concentrique,wrist_pitch__23_joint_shaft__26,shaft Ø8,DRIVE__pitch_bearing_-,bearing bore,axis along Y,0.0000,OK,
+M62,PITCH J4,CONCENTRIC / Concentrique,DRIVE__pitch_bearing_-,bearing OD Ø22,forearm__08_forearm_plate__23,parent-plate bore Ø22,axis along Y,0.0000,OK,
+M63,PITCH J4,COINCIDENT / Coincidence,DRIVE__pitch_bearing_-,outer face (Y),forearm__08_forearm_plate__23,outer face (Y),plane y/z = -43.00,0.0000,OK,
+M64,PITCH J4,CONCENTRIC / Concentrique,wrist_pitch__23_joint_shaft__26,shaft Ø8,DRIVE__pitch_collar_-,collar bore,axis along Y,0.0000,OK,
+M65,PITCH J4,COINCIDENT / Coincidence,DRIVE__pitch_collar_-,inner face (Y),DRIVE__pitch_bearing_-,outer face (Y),plane y/z = -43.00,0.0000,OK,
+M66,SHOULDER J2 (fix),CONCENTRIC / Concentrique,DRIVE__shoulder_ring_+,ring bore Ø8,upper_arm__23_joint_shaft__21,shoulder shaft,axis along Y,0.0000,OK,ring clamps the shaft to the upper-arm plate
+M67,SHOULDER J2 (fix),CONCENTRIC / Concentrique,DRIVE__shoulder_ring_+,ring OD Ø22,upper_arm__06_upper_arm_plate__17,upper-arm plate bore Ø22,axis along Y,0.0000,OK,
+M68,SHOULDER J2 (fix),COINCIDENT / Coincidence,DRIVE__shoulder_ring_+,ring outer face,upper_arm__06_upper_arm_plate__17,plate outer face,plane y = 49.00,0.0000,OK,
+M69,SHOULDER J2 (fix),COINCIDENT / Coincidence,DRIVE__shoulder_ring_+,ring outer face,DRIVE__shoulder_bearing_+,bearing inner face,plane y = 49.00,0.0000,OK,
+M70,ELBOW J3 (fix),CONCENTRIC / Concentrique,DRIVE__elbow_ring_+,ring bore Ø8,forearm__23_joint_shaft__24,elbow shaft,axis along Y,0.0000,OK,ring clamps the shaft to the forearm plate
+M71,ELBOW J3 (fix),CONCENTRIC / Concentrique,DRIVE__elbow_ring_+,ring OD Ø22,forearm__08_forearm_plate__22,forearm plate bore Ø22,axis along Y,0.0000,OK,
+M72,ELBOW J3 (fix),COINCIDENT / Coincidence,DRIVE__elbow_ring_+,ring inner face,forearm__08_forearm_plate__22,plate inner face,plane y = 38.00,0.0000,OK,
+M73,ELBOW J3 (fix),COINCIDENT / Coincidence,DRIVE__elbow_ring_+,ring outer face,DRIVE__elbow_bearing_+,bearing inner face,plane y = 42.00,0.0000,OK,
+M74,PITCH J4 (fix),CONCENTRIC / Concentrique,DRIVE__pitch_ring_+,ring bore Ø8,wrist_pitch__23_joint_shaft__26,pitch shaft,axis along Y,0.0000,OK,ring clamps the shaft to the wrist housing
+M75,PITCH J4 (fix),CONCENTRIC / Concentrique,DRIVE__pitch_ring_+,ring OD Ø22,wrist_pitch__09_wrist_pitch_housing__25,housing bore Ø22,axis along Y,0.0000,OK,
+M76,PITCH J4 (fix),COINCIDENT / Coincidence,DRIVE__pitch_ring_+,ring outer face,DRIVE__P_pulley_40T_wrist,pulley flange face,plane y = 18.00,0.0000,OK,ring touches the pulley flange (flange face y = +-18)
+M77,SHOULDER J2 (fix),CONCENTRIC / Concentrique,DRIVE__shoulder_ring_-,ring bore Ø8,upper_arm__23_joint_shaft__21,shoulder shaft,axis along Y,0.0000,OK,ring clamps the shaft to the upper-arm plate
+M78,SHOULDER J2 (fix),CONCENTRIC / Concentrique,DRIVE__shoulder_ring_-,ring OD Ø22,upper_arm__06_upper_arm_plate__18,upper-arm plate bore Ø22,axis along Y,0.0000,OK,
+M79,SHOULDER J2 (fix),COINCIDENT / Coincidence,DRIVE__shoulder_ring_-,ring outer face,upper_arm__06_upper_arm_plate__18,plate outer face,plane y = -49.00,0.0000,OK,
+M80,SHOULDER J2 (fix),COINCIDENT / Coincidence,DRIVE__shoulder_ring_-,ring outer face,DRIVE__shoulder_bearing_-,bearing inner face,plane y = -49.00,0.0000,OK,
+M81,ELBOW J3 (fix),CONCENTRIC / Concentrique,DRIVE__elbow_ring_-,ring bore Ø8,forearm__23_joint_shaft__24,elbow shaft,axis along Y,0.0000,OK,ring clamps the shaft to the forearm plate
+M82,ELBOW J3 (fix),CONCENTRIC / Concentrique,DRIVE__elbow_ring_-,ring OD Ø22,forearm__08_forearm_plate__23,forearm plate bore Ø22,axis along Y,0.0000,OK,
+M83,ELBOW J3 (fix),COINCIDENT / Coincidence,DRIVE__elbow_ring_-,ring inner face,forearm__08_forearm_plate__23,plate inner face,plane y = -38.00,0.0000,OK,
+M84,ELBOW J3 (fix),COINCIDENT / Coincidence,DRIVE__elbow_ring_-,ring outer face,DRIVE__elbow_bearing_-,bearing inner face,plane y = -42.00,0.0000,OK,
+M85,PITCH J4 (fix),CONCENTRIC / Concentrique,DRIVE__pitch_ring_-,ring bore Ø8,wrist_pitch__23_joint_shaft__26,pitch shaft,axis along Y,0.0000,OK,ring clamps the shaft to the wrist housing
+M86,PITCH J4 (fix),CONCENTRIC / Concentrique,DRIVE__pitch_ring_-,ring OD Ø22,wrist_pitch__09_wrist_pitch_housing__25,housing bore Ø22,axis along Y,0.0000,OK,
+M87,PITCH J4 (fix),COINCIDENT / Coincidence,DRIVE__pitch_ring_-,ring outer face,DRIVE__R_pulley_40T_wrist_idle,pulley flange face,plane y = -18.00,0.0000,OK,ring touches the pulley flange (flange face y = +-18)
+M88,BELT E (fix),CONCENTRIC / Concentrique,DRIVE__E_pulley_spacer,spacer bore Ø22.4,forearm__08_forearm_plate__22,forearm plate bore,axis along Y,0.0000,OK,
+M89,BELT E (fix),COINCIDENT / Coincidence,DRIVE__E_pulley_spacer,spacer face,forearm__08_forearm_plate__22,plate inner face,plane y = 38.00,0.0000,OK,pulley is bolted to the forearm through this 3 mm spacer
+M90,BELT E (fix),COINCIDENT / Coincidence,DRIVE__E_pulley_spacer,spacer face,DRIVE__E_pulley_40T_elbow_idle,pulley flange,plane y = 35.00,0.0000,OK,
+M91,BELT G (fix),CONCENTRIC / Concentrique,DRIVE__G_pulley_spacer,spacer bore Ø22.4,forearm__08_forearm_plate__23,forearm plate bore,axis along Y,0.0000,OK,
+M92,BELT G (fix),COINCIDENT / Coincidence,DRIVE__G_pulley_spacer,spacer face,forearm__08_forearm_plate__23,plate inner face,plane y = -38.00,0.0000,OK,pulley is bolted to the forearm through this 3 mm spacer
+M93,BELT G (fix),COINCIDENT / Coincidence,DRIVE__G_pulley_spacer,spacer face,DRIVE__G_pulley_40T_wrist_idle,pulley flange,plane y = -35.00,0.0000,OK,
+M94,SHOULDER GEAR (v4),TOOTH CONTACT / Distance = 0,DRIVE__S_gear_20T_involute,tooth flanks,DRIVE__S_gear_60T_involute,tooth flanks,min distance 0.00 mm,0.0003,OK,flanks touch in the CAD model; real gears need ~0.1 mm backlash (centre distance 40.05-40.10)

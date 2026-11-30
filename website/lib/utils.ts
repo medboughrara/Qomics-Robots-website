@@ -49,3 +49,12 @@ export function radiansToServoPosition(radians: number): number {
 export function degreesToServoPosition(degrees: number): number {
   return Math.min(Math.round((degrees * 4096) / 360), 4096);
 }
+
+/**
+ * True when a key event comes from typing in a text field (e.g. the chat box): robot keyboard controls ignore those,
+ * so typing "move up" does not press o/v/e/u/p. Simulated key presses (dispatched on window) still count.
+ */
+export function isTypingInField(event: KeyboardEvent): boolean {
+  const t = event.target as HTMLElement | null;
+  return !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable === true);
+}

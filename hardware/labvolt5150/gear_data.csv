@@ -1,0 +1,15 @@
+parameter,gear_16_small_20T,gear_17_large_60T
+Module,1.0 mm,1.0 mm
+Pressure angle,20 deg,20 deg
+Teeth,20,60
+Pitch diameter,20.00,60.00
+Outside diameter,22.00,62.00
+Root diameter,17.50,57.50
+Base diameter,18.79,56.38
+Tooth thickness at pitch circle (CAD),1.571,1.571
+Face width,8,8
+Hub,12 x 6,16 x 6
+Bore,5,8
+Centre distance,40.00,40.00
+Backlash in CAD,0 (flanks touch),0 (flanks touch)
+Backlash for real gears,centre distance 40.05-40.10,
