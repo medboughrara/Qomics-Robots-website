@@ -12,7 +12,7 @@ industrial-style scenes: a belt conveyor and a **Lab-Volt 5150** arm with a colo
 
 Based on [Bambot](https://github.com/timqian/bambot) by Tim Qian.
 
-📄 **Project report:** [Lab-Volt 5150 digital twin — from CAD to Isaac Sim to the web platform (PDF)](docs/report/Labvolt5150_digital_twin_report.pdf)
+📄 **Project report:** [Lab-Volt 5150 digital twin — from CAD to Isaac Sim to the web platform (PDF)](docs/report/Labvolt5150_digital_twin_report.pdf) — by Mouhamed Boughrara and Khalil Ben Karouia
 
 ---
 
