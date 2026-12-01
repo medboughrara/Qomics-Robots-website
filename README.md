@@ -16,6 +16,17 @@ Based on [Bambot](https://github.com/timqian/bambot) by Tim Qian.
 
 ---
 
+## 🎬 Videos: Lab-Volt 5150 with the conveyor in action
+
+| NVIDIA Isaac Sim | Website (browser) |
+|---|---|
+| [![Isaac Sim: Lab-Volt 5150 sorting parts from the moving conveyor](docs/videos/isaac-labvolt-sorting.gif)](docs/videos/isaac-labvolt-sorting.mp4) | [![Website: Lab-Volt 5150 beside the conveyor, then the sorting cell in Auto](docs/videos/website-labvolt-sorting.gif)](docs/videos/website-labvolt-sorting.mp4) |
+| Physics simulation (Isaac Sim 4.5 / Isaac Lab 2.1): the RGB sensor reads each part on the moving belt, the scripted controller intercepts it and drops it into the box of its colour. [Full video (MP4, 30 s)](docs/videos/isaac-labvolt-sorting.mp4) | `/play/labvolt-5150-conveyor`: belt running, gripper moved straight down / forward / up, waist turned; then `/play/labvolt-5150-sorting` in **Auto**. [Full video (MP4, 60 s)](docs/videos/website-labvolt-sorting.mp4) |
+
+The previews play at 2× speed; click one to open the full-speed MP4.
+
+---
+
 ## 🌟 Key Features
 
 - **3D Robot Playground**: interactive simulation with Three.js / React Three Fiber and `urdf-loader` to visualize and test robot movements in the browser.
