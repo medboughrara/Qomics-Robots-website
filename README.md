@@ -12,6 +12,8 @@ industrial-style scenes: a belt conveyor and a **Lab-Volt 5150** arm with a colo
 
 Based on [Bambot](https://github.com/timqian/bambot) by Tim Qian.
 
+📄 **Project report:** [Lab-Volt 5150 digital twin — from CAD to Isaac Sim to the web platform (PDF)](docs/report/Labvolt5150_digital_twin_report.pdf)
+
 ---
 
 ## 🌟 Key Features
@@ -140,6 +142,7 @@ This repository is a monorepo:
 - **[`feetech.js/`](feetech.js)**: lightweight WebUSB SDK for Feetech servos (e.g. STS3215).
 - **[`hardware/`](hardware)**: BOM, printable models and assembly resources.
   - **[`hardware/labvolt5150/`](hardware/labvolt5150)**: Lab-Volt 5150 STEP / STL parts, assemblies, SolidWorks simulation-ready assembly with the multi-stage belt drive, and the URDF.
+- **[`docs/`](docs)**: README screenshots and the [project report](docs/report/Labvolt5150_digital_twin_report.pdf) (SolidWorks → URDF → Isaac Sim → website, real-robot communication).
 
 ---
 
